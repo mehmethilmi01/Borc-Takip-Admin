@@ -2,7 +2,7 @@ import {requireAdmin,USERNAME_RE} from '../../_lib/admin.js';
 import {json,body,hashPassword} from '../../_lib/auth.js';
 export async function onRequestGet({request,env}){
   const r=await requireAdmin(request,env);if(r.err)return r.err;
-  const rows=await env.DB.prepare('SELECT u.id,u.username,u.created_at,u.is_admin,b.updated_at AS backup_at,b.size_bytes FROM users u LEFT JOIN backups b ON b.user_id=u.id ORDER BY u.created_at DESC').all();
+  const rows=await env.DB.prepare('SELECT u.id,u.username,u.created_at,u.is_admin,(u.sec_question IS NOT NULL) AS has_sec,b.updated_at AS backup_at,b.size_bytes FROM users u LEFT JOIN backups b ON b.user_id=u.id ORDER BY u.created_at DESC').all();
   return json({users:rows.results||[]});
 }
 export async function onRequestPost({request,env}){
