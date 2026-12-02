@@ -1,5 +1,5 @@
-import {requireAdmin} from '../../../../_lib/admin.js';
-import {json,body,hashPassword} from '../../../../_lib/auth.js';
+import {requireAdmin} from '../../../_lib/admin.js';
+import {json,body,hashPassword} from '../../../_lib/auth.js';
 export async function onRequestPost({request,env,params}){
   const r=await requireAdmin(request,env);if(r.err)return r.err;
   const id=String(params.id||'');
