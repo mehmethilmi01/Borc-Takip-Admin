@@ -1,4 +1,4 @@
-import {requireAdmin,wipeBackups} from '../../../../_lib/admin.js';
+import {requireAdmin} from '../../../../_lib/admin.js';
 import {json,body,hashPassword} from '../../../../_lib/auth.js';
 export async function onRequestPost({request,env,params}){
   const r=await requireAdmin(request,env);if(r.err)return r.err;
@@ -11,6 +11,6 @@ export async function onRequestPost({request,env,params}){
   const p=await hashPassword(password);
   // token_ver artırılır: bu kullanıcının tüm açık oturumları geçersiz olur.
   await env.DB.prepare('UPDATE users SET password_salt=?,password_hash=?,token_ver=COALESCE(token_ver,0)+1,must_change=1 WHERE id=?').bind(p.salt,p.hash,id).run();
-  await wipeBackups(env,id);
+  // Yedek silinmez: şifre sıfırlamak yedeği yok etmez.
   return json({ok:true});
 }
